@@ -4477,27 +4477,43 @@
             }
         }
 
-        async function submitOrderToSheet(order) {
+    async function submitOrderToSheet(order) {
             try {
+                const payload = {
+                    id: order.id,
+                    createdAt: order.createdAt,
+                    time: new Date().toLocaleTimeString('en-US', { hour12: false }),
+                    fullName: order.fullName || '',
+                    phone: order.phone || '',
+                    wilaya: order.wilaya || '',
+                    city: order.city || '',
+                    deliveryAddress: order.deliveryAddress || '',
+                    deliveryMethod: order.deliveryMethod || 'cod',
+                    paymentMethod: order.paymentMethod || 'cod',
+                    branchId: order.branchId || '',
+                    products: JSON.stringify(order.products || []),
+                    subtotal: order.subtotal || 0,
+                    total: order.total || 0,
+                    status: order.status || 'pending',
+                    notes: order.notes || ''
+                };
+
                 const formData = new FormData();
-                formData.append('id', order.id);
-                formData.append('createdAt', order.createdAt);
-                formData.append('time', new Date().toLocaleTimeString('en-US', { hour12: false }));
-                formData.append('fullName', order.fullName);
-                formData.append('phone', order.phone);
-                formData.append('wilaya', order.wilaya);
-                formData.append('city', order.city);
-                formData.append('deliveryAddress', order.deliveryAddress || '');
-                formData.append('deliveryMethod', order.deliveryMethod);
-                formData.append('paymentMethod', order.paymentMethod);
-                formData.append('branchId', order.branchId || '');
-                formData.append('products', JSON.stringify(order.products));
-                formData.append('subtotal', order.subtotal);
-                formData.append('total', order.total);
-                formData.append('status', order.status);
-                formData.append('notes', order.notes || '');
-                await fetch(ORDER_WEBAPP_URL, { method: 'POST', mode: 'no-cors', body: formData });
-            } catch (error) { console.error('Order submission failed:', error); }
+                formData.append('action', 'addOrder');
+                formData.append('order', JSON.stringify(payload));
+
+                await fetch(ORDER_WEBAPP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+
+                console.log('[order] submitted →', payload.id);
+            } catch (error) {
+                console.error('[order] submission failed:', error);
+                // Fallback — keep the order in local state so it's not lost
+                // (already saved by submitOrder() into STATE.orders)
+            }
         }
 
         function submitOrder(event) {
