@@ -5177,29 +5177,82 @@
         }
 
         async function refreshOrderStatuses() {
-            if (!STATE.orders || STATE.orders.length === 0) return;
-            const ids = STATE.orders.map(o => String(o.id));
-            try {
-                const url = `${ORDER_WEBAPP_URL}?action=getStatuses&ids=${encodeURIComponent(ids.join(','))}&t=${Date.now()}`;
-                const res = await fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store' });
-                if (!res.ok) return;
-                const data = await res.json();
-                const map = {};
-                const ingest = (id, status) => {
-                    if (id !== undefined && status !== undefined) map[String(id).trim()] = String(status).trim().toLowerCase();
-                };
-                if (Array.isArray(data)) data.forEach(i => ingest(i?.id, i?.status));
-                else if (data?.orders && Array.isArray(data.orders)) data.orders.forEach(i => ingest(i?.id, i?.status));
-                else if (data?.statuses && typeof data.statuses === 'object') Object.keys(data.statuses).forEach(id => ingest(id, data.statuses[id]));
-                else if (data?.id !== undefined && data?.status !== undefined) ingest(data.id, data.status);
-                let changed = false;
-                STATE.orders.forEach(o => { const ns = map[String(o.id)]; if (ns && ns !== o.status) { o.status = ns; changed = true; } });
-                if (changed) {
-                    saveState();
-                    if (STATE.currentPage === 'orders') renderOrdersList();
-                }
-            } catch (e) { console.warn('[statuses] refresh failed:', e); }
+    if (!STATE.orders || STATE.orders.length === 0) {
+        console.log('[statuses] no orders, skipping');
+        return;
+    }
+
+    const ids = STATE.orders.map(o => String(o.id));
+    const url = `${ORDER_WEBAPP_URL}?action=getStatuses&ids=${encodeURIComponent(ids.join(','))}&t=${Date.now()}`;
+    console.log('[statuses] fetching:', url);
+
+    try {
+        const res = await fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store' });
+        console.log('[statuses] HTTP', res.status);
+
+        if (!res.ok) {
+            console.warn('[statuses] non-OK:', res.status, res.statusText);
+            return;
         }
+
+        const text = await res.text();
+        console.log('[statuses] raw response:', text.slice(0, 300));
+
+        let data;
+        try { data = JSON.parse(text); }
+        catch (e) {
+            console.warn('[statuses] non-JSON response — deployment probably missing doGet handler');
+            return;
+        }
+
+        if (data.error) {
+            console.warn('[statuses] backend returned error:', data.error);
+            return;
+        }
+
+        const map = {};
+        const ingest = (id, status) => {
+            if (id === undefined || id === null || status === undefined) return;
+            map[String(id).trim()] = String(status).trim().toLowerCase();
+        };
+
+        if (Array.isArray(data)) data.forEach(i => ingest(i?.id, i?.status));
+        else if (data.orders && Array.isArray(data.orders)) data.orders.forEach(i => ingest(i?.id, i?.status));
+        else if (data.statuses && typeof data.statuses === 'object') Object.keys(data.statuses).forEach(id => ingest(id, data.statuses[id]));
+        else if (data.id !== undefined && data.status !== undefined) ingest(data.id, data.status);
+
+        console.log('[statuses] parsed map:', map);
+
+        let changed = false;
+        STATE.orders.forEach(o => {
+            const ns = map[String(o.id)];
+            if (ns && ns !== String(o.status).toLowerCase()) {
+                console.log(`[statuses] #${o.id}: ${o.status} → ${ns}`);
+                o.status = ns;
+                changed = true;
+            }
+        });
+
+        if (changed) {
+            saveState();
+            if (STATE.currentPage === 'orders') {
+                const listEl = document.querySelector('#page-orders .orders-list');
+                if (listEl) {
+                    listEl.innerHTML = STATE.orders
+                        .slice()
+                        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                        .map(orderCardHTML)
+                        .join('');
+                    lucide.createIcons();
+                }
+            }
+        } else {
+            console.log('[statuses] no changes');
+        }
+    } catch (e) {
+        console.error('[statuses] fetch failed:', e);
+    }
+}
 
         async function manualRefreshOrders(btn) {
             if (btn) { btn.disabled = true; btn.classList.add('spinning'); }
@@ -5241,41 +5294,33 @@
         const ordersView = { query: '', sort: 'date-desc' };
 
         function renderOrders() {
-            const pageEl = document.getElementById('page-orders');
+    const pageEl = document.getElementById('page-orders');
+    const myOrders = STATE.orders.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-            if (STATE.orders.length === 0) {
-                pageEl.innerHTML = `
-                    <div class="section-header"><h2>${t('orders')}</h2></div>
-                    <div style="text-align:center;padding:40px 16px;color:var(--text-light);">
-                        <i data-lucide="clipboard-list" style="width:48px;height:48px;margin-bottom:12px;"></i>
-                        <p style="margin-bottom:20px;">${t('noOrders')}</p>
-                        <button class="btn btn-primary" onclick="navigate('home')"><i data-lucide="home" class="icon-inline"></i> ${t('continueShopping')}</button>
-                    </div>`;
-                lucide.createIcons();
-                return;
-            }
+    if (myOrders.length === 0) {
+        pageEl.innerHTML = `
+            <div class="section-header"><h2>${t('orders')}</h2></div>
+            <div style="text-align:center;padding:40px 16px;color:var(--text-light);">
+                <i data-lucide="clipboard-list" style="width:48px;height:48px;margin-bottom:12px;"></i>
+                <p style="margin-bottom:20px;">${t('noOrders')}</p>
+                <button class="btn btn-primary" onclick="navigate('home')"><i data-lucide="home" class="icon-inline"></i> ${t('continueShopping')}</button>
+            </div>`;
+        lucide.createIcons();
+        return;
+    }
 
-            pageEl.innerHTML = `
-                <div class="section-header"><h2>${t('orders')}</h2></div>
-                <div class="orders-toolbar">
-                    <input type="text" id="ordersSearchInput" placeholder="${t('ordersSearch')}" value="${ordersView.query.replace(/"/g, '&quot;')}" oninput="filterOrdersList()">
-                    <select id="ordersSortSelect" onchange="filterOrdersList()">
-                        <option value="date-desc" ${ordersView.sort === 'date-desc' ? 'selected' : ''}>${t('sortNewest')}</option>
-                        <option value="date-asc" ${ordersView.sort === 'date-asc' ? 'selected' : ''}>${t('sortOldest')}</option>
-                        <option value="price-asc" ${ordersView.sort === 'price-asc' ? 'selected' : ''}>${t('sortPriceAsc')}</option>
-                        <option value="price-desc" ${ordersView.sort === 'price-desc' ? 'selected' : ''}>${t('sortPriceDesc')}</option>
-                    </select>
-                    <button class="btn-refresh" id="ordersRefreshBtn" onclick="manualRefreshOrders(this)">
-                        <i data-lucide="refresh-cw"></i>
-                        <span>${t('refreshStatus')}</span>
-                    </button>
-                </div>
-                <div class="orders-list" id="ordersListContainer"></div>`;
-
-            renderOrdersList();
-            lucide.createIcons();
-            refreshOrderStatuses();
-        }
+    pageEl.innerHTML = `
+        <div class="section-header"><h2>${t('orders')}</h2></div>
+        <div class="orders-toolbar">
+            <button class="btn-refresh" id="ordersRefreshBtn" onclick="manualRefreshOrders(this)">
+                <i data-lucide="refresh-cw"></i>
+                <span>${t('refreshStatus')}</span>
+            </button>
+        </div>
+        <div class="orders-list">${myOrders.map(orderCardHTML).join('')}</div>`;
+    lucide.createIcons();
+    refreshOrderStatuses();
+}
 
         function filterOrdersList() {
             const inp = document.getElementById('ordersSearchInput');
