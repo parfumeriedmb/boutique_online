@@ -6220,47 +6220,47 @@
             // Android or iOS
             const ua = String(navigator.userAgent || '').toLowerCase();
             if (!/android/.test(ua) && !isIOS()) return;
+        }
+        function showAppPopup() {
+            const overlay = document.getElementById('appPopupOverlay');
+            if (!overlay) return;
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
 
-            function showAppPopup() {
-                const overlay = document.getElementById('appPopupOverlay');
-                if (!overlay) return;
-                overlay.classList.add('open');
-                document.body.style.overflow = 'hidden';
-                lucide.createIcons();
-            }
+        function closeAppPopup() {
+            const overlay = document.getElementById('appPopupOverlay');
+            if (!overlay) return;
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
 
-            function closeAppPopup() {
-                const overlay = document.getElementById('appPopupOverlay');
-                if (!overlay) return;
-                overlay.classList.remove('open');
-                document.body.style.overflow = '';
-            }
-
-            // ═══════════ INIT ═══════════
-            function init() {
-                if (isIOS()) document.documentElement.classList.add('is-ios');
-                updateCartBadge();
-                renderCartDrawer();
-                updateSettingsActiveStates();
-                window.addEventListener('scroll', handleHomeScroll, { passive: true });
-                document.addEventListener('keydown', e => {
-                    if (e.key === 'Escape') {
-                        if (document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
-                        if (document.getElementById('settingsDrawer')?.classList.contains('open')) toggleSettingsDrawer();
-                        closeSearch();
-                    }
-                });
-            }
-
-            document.addEventListener('DOMContentLoaded', loadData);
-            window.addEventListener('hashchange', () => {
-                if (navigatingManually) { navigatingManually = false; return; }
-                const hash = decodeURIComponent(window.location.hash.replace('#', ''));
-                const [page, query] = hash.split('?');
-                const params = new URLSearchParams(query || '');
-                navigate(page, params.get('id') ? parseInt(params.get('id')) : null);
+        // ═══════════ INIT ═══════════
+        function init() {
+            if (isIOS()) document.documentElement.classList.add('is-ios');
+            updateCartBadge();
+            renderCartDrawer();
+            updateSettingsActiveStates();
+            window.addEventListener('scroll', handleHomeScroll, { passive: true });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    if (document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
+                    if (document.getElementById('settingsDrawer')?.classList.contains('open')) toggleSettingsDrawer();
+                    closeSearch();
+                }
             });
-            init();
+        }
+
+        document.addEventListener('DOMContentLoaded', loadData);
+        window.addEventListener('hashchange', () => {
+            if (navigatingManually) { navigatingManually = false; return; }
+            const hash = decodeURIComponent(window.location.hash.replace('#', ''));
+            const [page, query] = hash.split('?');
+            const params = new URLSearchParams(query || '');
+            navigate(page, params.get('id') ? parseInt(params.get('id')) : null);
+        });
+        init();
     </script>
 
     <!-- Cloudflare Web Analytics -->
@@ -6268,15 +6268,15 @@
         data-cf-beacon='{"token": "fdc40c7c298e435489b803c6ba6549ef"}'></script><!-- End Cloudflare Web Analytics -->
 
     <script>
-            if ('serviceWorker' in navigator) {
-                window.addEventListener('load', function () {
-                    navigator.serviceWorker.register('/sw.js').then(function (reg) {
-                        console.log('Service Worker registered:', reg.scope);
-                    }).catch(function (err) {
-                        console.log('Service Worker failed:', err);
-                    });
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').then(function (reg) {
+                    console.log('Service Worker registered:', reg.scope);
+                }).catch(function (err) {
+                    console.log('Service Worker failed:', err);
                 });
-            }
+            });
+        }
     </script>
 </body>
 
