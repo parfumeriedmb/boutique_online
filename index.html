@@ -3173,6 +3173,160 @@
             padding: 13px 20px;
             font-size: 0.92rem;
         }
+
+        /* ═══════════ iOS INSTALL PAGE ═══════════ */
+        /* Show Android elements by default; hide iOS ones until html.is-ios is set */
+        html:not(.is-ios) .ios-only {
+            display: none !important;
+        }
+
+        html.is-ios .android-only {
+            display: none !important;
+        }
+
+        .ios-install {
+            max-width: 640px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-bottom: 20px;
+        }
+
+        .ios-step {
+            display: flex;
+            gap: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ios-step-num {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: var(--font-body);
+        }
+
+        .ios-step-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ios-step-content h3 {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+            letter-spacing: 0;
+        }
+
+        .ios-step-content p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .ios-step-shot {
+            position: relative;
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 9 / 16;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--bg-alt);
+            border: 1px solid var(--border-light);
+        }
+
+        .ios-step-shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ios-step-shot-fallback {
+            display: none;
+            position: absolute;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 0.72rem;
+            background: var(--bg-alt);
+            text-align: center;
+            padding: 12px;
+        }
+
+        .ios-step-shot-fallback svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .ios-step-shot.is-fallback .ios-step-shot-fallback {
+            display: flex;
+        }
+
+        .ios-install-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 14px;
+            background: var(--accent-light);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            color: var(--text);
+            line-height: 1.5;
+            max-width: 640px;
+            margin: 4px auto;
+        }
+
+        .ios-install-note .icon-inline {
+            color: var(--accent-dark);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        html[data-theme="dark"] .ios-step {
+            border-color: var(--border);
+        }
+
+        html[data-theme="dark"] .ios-step-shot {
+            background: #1f1f1f;
+            border-color: var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .ios-step {
+                padding: 14px;
+                gap: 12px;
+            }
+
+            .ios-step-num {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+
+            .ios-step-shot {
+                max-width: 200px;
+            }
+        }
     </style>
 </head>
 
@@ -3289,7 +3443,7 @@
                     <h2 data-translate="downloadApp">حمل تطبيقنا</h2>
                     <p data-translate="downloadAppDesc">تسوّق أسرع وإشعارات فورية</p>
                 </div>
-                <div class="download-app-card">
+                <div class="download-app-card android-card android-only">
                     <div class="download-app-text">
                         <div class="download-app-icon"><ion-icon name="logo-android"></ion-icon></div>
                         <div>
@@ -3301,6 +3455,20 @@
                         <ion-icon name="download-outline" style="font-size:20px;"></ion-icon>
                         <span data-translate="downloadApk">تحميل APK</span>
                     </a>
+                </div>
+
+                <div class="download-app-card ios-card ios-only">
+                    <div class="download-app-text">
+                        <div class="download-app-icon"><ion-icon name="logo-apple"></ion-icon></div>
+                        <div>
+                            <h3 data-translate="downloadAppTitleIOS">تطبيق DMB للأيفون</h3>
+                            <p data-translate="downloadAppSubIOS">الإصدار 1.0 — إضافة إلى الشاشة الرئيسية</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary download-app-btn" onclick="downloadApp()">
+                        <ion-icon name="download-outline" style="font-size:20px;"></ion-icon>
+                        <span data-translate="downloadIOS">تحميل للأيفون</span>
+                    </button>
                 </div>
             </div>
             <div id="homeMobile">
@@ -3335,6 +3503,7 @@
         <div class="page-section" id="page-admin"></div>
         <div class="page-section" id="page-about"></div>
         <div class="page-section" id="page-privacy"></div>
+        <div class="page-section" id="page-ios"></div>
     </div>
 
     <footer class="site-footer" id="siteFooter">
@@ -3454,15 +3623,22 @@
             <button class="app-popup-close" onclick="closeAppPopup()" aria-label="Close"><i
                     data-lucide="x"></i></button>
             <div class="app-popup-header">
-                <div class="app-popup-icon"><ion-icon name="logo-android"></ion-icon></div>
+                <div class="app-popup-icon">
+                    <ion-icon name="logo-android" class="android-only"></ion-icon>
+                    <ion-icon name="logo-apple" class="ios-only"></ion-icon>
+                </div>
                 <div class="app-popup-text">
-                    <h3 data-translate="popupTitle">تطبيق DMB</h3>
-                    <p data-translate="popupDesc">حمّل التطبيق لتجربة تسوق أسرع وإشعارات فورية</p>
+                    <h3 class="android-only" data-translate="popupTitle">تطبيق DMB</h3>
+                    <h3 class="ios-only" data-translate="popupTitleIOS">تطبيق DMB للأيفون</h3>
+                    <p class="android-only" data-translate="popupDesc">حمّل التطبيق لتجربة تسوق أسرع وإشعارات فورية</p>
+                    <p class="ios-only" data-translate="popupDescIOS">أضف التطبيق إلى شاشتك الرئيسية لتجربة تسوق أسرع
+                    </p>
                 </div>
             </div>
             <button class="btn btn-primary app-popup-btn" onclick="downloadApp();closeAppPopup();">
                 <ion-icon name="download-outline" style="font-size:20px;"></ion-icon>
-                <span data-translate="popupButton">تحميل التطبيق</span>
+                <span class="android-only" data-translate="popupButton">تحميل التطبيق</span>
+                <span class="ios-only" data-translate="popupButtonIOS">تثبيت على الأيفون</span>
             </button>
         </div>
     </div>
@@ -3610,7 +3786,25 @@
                 sortPriceDesc: 'السعر: تنازلي',
                 refreshStatus: 'تحديث الحالة',
                 statusUpdated: 'تم التحديث',
-                carteFidelite: 'بطاقة الولاء'
+                carteFidelite: 'بطاقة الولاء',
+                downloadAppTitleIOS: 'تطبيق DMB للأيفون',
+                downloadAppSubIOS: 'الإصدار 1.0 — إضافة إلى الشاشة الرئيسية',
+                downloadIOS: 'تحميل للأيفون',
+                popupTitleIOS: 'تطبيق DMB للأيفون',
+                popupDescIOS: 'أضف التطبيق إلى شاشتك الرئيسية لتجربة تسوق أسرع',
+                popupButtonIOS: 'تثبيت على الأيفون',
+                iosInstallTitle: 'تثبيت DMB على الأيفون',
+                iosInstallIntro: 'أضف متجر DMB إلى شاشتك الرئيسية للحصول على تجربة تطبيق كاملة',
+                iosStep1Title: 'افتح الموقع في Safari',
+                iosStep1Desc: 'افتح هذا الموقع في متصفح Safari على جهاز iPhone أو iPad. لا تستخدم Chrome أو Firefox لأن التثبيت لن يعمل بشكل صحيح.',
+                iosStep2Title: 'اضغط على زر المشاركة',
+                iosStep2Desc: 'اضغط على زر المشاركة (المربع مع سهم للأعلى) في شريط الأدوات السفلي — أو العلوي في iPad.',
+                iosStep3Title: 'اختر "إضافة إلى الشاشة الرئيسية"',
+                iosStep3Desc: 'قم بالتمرير للأسفل في قائمة المشاركة واضغط على "إضافة إلى الشاشة الرئيسية".',
+                iosStep4Title: 'اضغط على "إضافة"',
+                iosStep4Desc: 'اضغط على "إضافة" في الزاوية العلوية اليمنى. ستظهر أيقونة DMB على شاشتك الرئيسية.',
+                iosInstallNote: 'ملاحظة: التثبيت متاح فقط عبر متصفح Safari. إذا كنت تستخدم متصفحاً آخر، انسخ الرابط وافتحه في Safari.',
+                iosInstallDone: 'تم! ستجد أيقونة DMB على شاشتك الرئيسية'
             },
             fr: {
                 home: 'Accueil', 'Parfums': 'Parfums', 'Lunettes': 'Lunettes', 'Montres': 'Montres',
@@ -3685,7 +3879,25 @@
                 sortPriceDesc: 'Prix : décroissant',
                 refreshStatus: 'Actualiser le statut',
                 statusUpdated: 'Mis à jour',
-                carteFidelite: 'Carte Fidélité'
+                carteFidelite: 'Carte Fidélité',
+                downloadAppTitleIOS: 'Application DMB pour iPhone',
+                downloadAppSubIOS: 'Version 1.0 — Ajouter à l\'écran d\'accueil',
+                downloadIOS: 'Télécharger pour iPhone',
+                popupTitleIOS: 'Application DMB pour iPhone',
+                popupDescIOS: 'Ajoutez l\'application à votre écran d\'accueil pour une expérience plus rapide',
+                popupButtonIOS: 'Installer sur iPhone',
+                iosInstallTitle: 'Installer DMB sur iPhone',
+                iosInstallIntro: 'Ajoutez la boutique DMB à votre écran d\'accueil pour une expérience d\'application native',
+                iosStep1Title: 'Ouvrez le site dans Safari',
+                iosStep1Desc: 'Ouvrez ce site dans Safari sur votre iPhone ou iPad. N\'utilisez pas Chrome ou Firefox car l\'installation ne fonctionnera pas correctement.',
+                iosStep2Title: 'Appuyez sur le bouton Partager',
+                iosStep2Desc: 'Appuyez sur le bouton Partager (le carré avec une flèche vers le haut) dans la barre d\'outils en bas — ou en haut sur iPad.',
+                iosStep3Title: 'Choisissez "Sur l\'écran d\'accueil"',
+                iosStep3Desc: 'Faites défiler vers le bas dans le menu Partager et appuyez sur "Sur l\'écran d\'accueil".',
+                iosStep4Title: 'Appuyez sur "Ajouter"',
+                iosStep4Desc: 'Appuyez sur "Ajouter" dans le coin supérieur droit. L\'application DMB apparaîtra sur votre écran d\'accueil.',
+                iosInstallNote: 'Note : L\'installation n\'est disponible que via Safari. Si vous utilisez un autre navigateur, copiez le lien et ouvrez-le dans Safari.',
+                iosInstallDone: 'Terminé ! Vous trouverez l\'icône DMB sur votre écran d\'accueil'
             }
         };
 
@@ -3919,6 +4131,7 @@
                 case 'admin': renderAdmin(); break;
                 case 'about': renderAbout(); break;
                 case 'privacy': renderPrivacy(); break;
+                case 'ios': renderIOSInstall(); break;
                 case 'product-detail': if (productId) renderProductDetail(parseInt(productId)); break;
                 default:
                     if (categories.some(c => c.slug === page)) renderCategoryPage(page);
@@ -4303,6 +4516,10 @@
         }
 
         function downloadApp() {
+            if (isIOS()) {
+                navigate('ios');
+                return;
+            }
             // Fire the counter — minimal fetch, no cache/mode flags
             fetch(`${ORDER_WEBAPP_URL}?action=incrementDownload&_t=${Date.now()}`)
                 .then(r => r.text())
@@ -5901,6 +6118,64 @@
             lucide.createIcons();
         }
 
+        // ═══════════ iOS DETECTION & INSTALL PAGE ═══════════
+        function isIOS() {
+            const ua = String(navigator.userAgent || '');
+            if (/iPad|iPhone|iPod/.test(ua)) return true;
+            // iPadOS 13+ reports MacIntel + touch support
+            if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return true;
+            return false;
+        }
+
+        function renderIOSInstall() {
+            const pageEl = document.getElementById('page-ios');
+            if (!pageEl) return;
+            const backArrow = lang === 'ar' ? 'arrow-right' : 'arrow-left';
+            const steps = [1, 2, 3, 4];
+
+            pageEl.innerHTML = `
+        <div style="margin: 20px 0 14px;">
+            <button class="btn btn-outline btn-sm" onclick="navigate('home')">
+                <i data-lucide="${backArrow}" class="icon-inline"></i>
+                <span>${t('back')}</span>
+            </button>
+        </div>
+        <div class="section-header" style="margin: 8px 0 24px;">
+            <h2><ion-icon name="logo-apple" style="font-size:1.1em;vertical-align:middle;margin-inline-end:6px;"></ion-icon>${t('iosInstallTitle')}</h2>
+            <p>${t('iosInstallIntro')}</p>
+        </div>
+        <div class="ios-install">
+            ${steps.map(i => `
+                <div class="ios-step">
+                    <div class="ios-step-num">${i}</div>
+                    <div class="ios-step-content">
+                        <h3>${t('iosStep' + i + 'Title')}</h3>
+                        <p>${t('iosStep' + i + 'Desc')}</p>
+                        <div class="ios-step-shot">
+                            <img src="ios-step${i}.png" alt="${t('iosStep' + i + 'Title')}" loading="lazy"
+                                 onerror="this.parentElement.classList.add('is-fallback');this.remove();">
+                            <div class="ios-step-shot-fallback">
+                                <i data-lucide="image"></i>
+                                <span>ios-step${i}.png</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+        <div class="ios-install-note">
+            <i data-lucide="info" class="icon-inline"></i>
+            <span>${t('iosInstallNote')}</span>
+        </div>
+        <div style="text-align: center; margin: 28px 0 40px;">
+            <p style="color: var(--success); font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                <i data-lucide="check-circle" class="icon-inline"></i>
+                ${t('iosInstallDone')}
+            </p>
+        </div>`;
+            lucide.createIcons();
+        }
+
         // ═══════════ THEME / SETTINGS ═══════════
         function applyTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);
@@ -5942,58 +6217,50 @@
             // Mobile only
             if (!window.matchMedia('(max-width: 768px)').matches) return;
 
-            // Android only
+            // Android or iOS
             const ua = String(navigator.userAgent || '').toLowerCase();
-            if (!/android/.test(ua)) return;
+            if (!/android/.test(ua) && !isIOS()) return;
 
-            // Skip when already installed as PWA
-            try {
-                if (window.matchMedia('(display-mode: standalone)').matches) return;
-                if (navigator.standalone === true) return;
-            } catch (e) { }
+            function showAppPopup() {
+                const overlay = document.getElementById('appPopupOverlay');
+                if (!overlay) return;
+                overlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                lucide.createIcons();
+            }
 
-            setTimeout(showAppPopup, 4000);
-        }
+            function closeAppPopup() {
+                const overlay = document.getElementById('appPopupOverlay');
+                if (!overlay) return;
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
 
-        function showAppPopup() {
-            const overlay = document.getElementById('appPopupOverlay');
-            if (!overlay) return;
-            overlay.classList.add('open');
-            document.body.style.overflow = 'hidden';
-            lucide.createIcons();
-        }
+            // ═══════════ INIT ═══════════
+            function init() {
+                if (isIOS()) document.documentElement.classList.add('is-ios');
+                updateCartBadge();
+                renderCartDrawer();
+                updateSettingsActiveStates();
+                window.addEventListener('scroll', handleHomeScroll, { passive: true });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') {
+                        if (document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
+                        if (document.getElementById('settingsDrawer')?.classList.contains('open')) toggleSettingsDrawer();
+                        closeSearch();
+                    }
+                });
+            }
 
-        function closeAppPopup() {
-            const overlay = document.getElementById('appPopupOverlay');
-            if (!overlay) return;
-            overlay.classList.remove('open');
-            document.body.style.overflow = '';
-        }
-
-        // ═══════════ INIT ═══════════
-        function init() {
-            updateCartBadge();
-            renderCartDrawer();
-            updateSettingsActiveStates();
-            window.addEventListener('scroll', handleHomeScroll, { passive: true });
-            document.addEventListener('keydown', e => {
-                if (e.key === 'Escape') {
-                    if (document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
-                    if (document.getElementById('settingsDrawer')?.classList.contains('open')) toggleSettingsDrawer();
-                    closeSearch();
-                }
+            document.addEventListener('DOMContentLoaded', loadData);
+            window.addEventListener('hashchange', () => {
+                if (navigatingManually) { navigatingManually = false; return; }
+                const hash = decodeURIComponent(window.location.hash.replace('#', ''));
+                const [page, query] = hash.split('?');
+                const params = new URLSearchParams(query || '');
+                navigate(page, params.get('id') ? parseInt(params.get('id')) : null);
             });
-        }
-
-        document.addEventListener('DOMContentLoaded', loadData);
-        window.addEventListener('hashchange', () => {
-            if (navigatingManually) { navigatingManually = false; return; }
-            const hash = decodeURIComponent(window.location.hash.replace('#', ''));
-            const [page, query] = hash.split('?');
-            const params = new URLSearchParams(query || '');
-            navigate(page, params.get('id') ? parseInt(params.get('id')) : null);
-        });
-        init();
+            init();
     </script>
 
     <!-- Cloudflare Web Analytics -->
@@ -6001,15 +6268,15 @@
         data-cf-beacon='{"token": "fdc40c7c298e435489b803c6ba6549ef"}'></script><!-- End Cloudflare Web Analytics -->
 
     <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function () {
-                navigator.serviceWorker.register('/sw.js').then(function (reg) {
-                    console.log('Service Worker registered:', reg.scope);
-                }).catch(function (err) {
-                    console.log('Service Worker failed:', err);
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/sw.js').then(function (reg) {
+                        console.log('Service Worker registered:', reg.scope);
+                    }).catch(function (err) {
+                        console.log('Service Worker failed:', err);
+                    });
                 });
-            });
-        }
+            }
     </script>
 </body>
 
