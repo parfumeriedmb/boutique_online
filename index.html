@@ -3710,6 +3710,30 @@
             return allowed.length ? allowed : [10];
         }
 
+        window.dmbPopupDebug = function () {
+            const ua = String(navigator.userAgent || '');
+            return {
+                userAgent: ua,
+                platform: navigator.platform,
+                maxTouchPoints: navigator.maxTouchPoints,
+                isIOS: (typeof isIOS === 'function') ? isIOS() : 'isIOS NOT DEFINED',
+                isAndroid: /android/i.test(ua),
+                viewportWidth: window.innerWidth,
+                mobileWidth: window.matchMedia('(max-width: 768px)').matches,
+                displayModeStandalone: (function () {
+                    try { return window.matchMedia('(display-mode: standalone)').matches; }
+                    catch (e) { return 'matchMedia error'; }
+                })(),
+                navigatorStandalone: navigator.standalone,
+                popupDismissedFlag: (function () {
+                    try { return localStorage.getItem('dmb_app_popup_dismissed'); }
+                    catch (e) { return 'localStorage error'; }
+                })(),
+                popupOverlayExists: !!document.getElementById('appPopupOverlay')
+            };
+        };
+        window.dmbForceShowPopup = function () { showAppPopup(); };
+
         // ═══════════ TRANSLATIONS ═══════════
         const translations = {
             ar: {
@@ -6214,12 +6238,23 @@
 
 
         function maybeShowAppPopup() {
-            // Mobile only
-            if (!window.matchMedia('(max-width: 768px)').matches) return;
-
-            // Android or iOS
             const ua = String(navigator.userAgent || '').toLowerCase();
-            if (!/android/.test(ua) && !isIOS()) return;
+            const ios = isIOS();
+            const android = /android/.test(ua);
+            if (!ios && !android) return;
+
+            // Only apply the mobile-width gate to Android (desktop Android is rare anyway).
+            // iOS gets the popup regardless of viewport width — iPads and Desktop-Site iPhones
+            // both count as "iOS users who should see the nudge".
+            if (!ios && !window.matchMedia('(max-width: 768px)').matches) return;
+
+            try {
+                if (window.matchMedia('(display-mode: standalone)').matches) return;
+                if (navigator.standalone === true) return;
+                if (localStorage.getItem('dmb_app_popup_dismissed') === '1') return;
+            } catch (e) { }
+
+            setTimeout(showAppPopup, 4000);
         }
         function showAppPopup() {
             const overlay = document.getElementById('appPopupOverlay');
