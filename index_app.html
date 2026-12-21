@@ -2506,6 +2506,186 @@
             background: var(--bg-alt);
             border-color: var(--border);
         }
+
+        /* ═══════════ BARIDIMOB / CHECKOUT EXTRAS ═══════════ */
+        .baridi-account-box {
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .baridi-account-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .baridi-account-row .label {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .baridi-account-row .val {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 700;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            word-break: break-all;
+        }
+
+        .copy-rip-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .copy-rip-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .copy-rip-btn svg,
+        .copy-rip-btn i {
+            width: 14px;
+            height: 14px;
+        }
+
+        .baridi-mock-wrap {
+            border: 1.5px dashed var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            padding: 14px;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .baridi-mock-wrap:hover {
+            border-color: var(--accent);
+        }
+
+        .baridi-mock-head {
+            text-align: center;
+            font-size: 0.72rem;
+            line-height: 1.35;
+            color: var(--text);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .baridi-mock-body {
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 5px 12px;
+            font-size: 0.72rem;
+            text-align: start;
+        }
+
+        .baridi-mock-body .k {
+            color: var(--text-secondary);
+        }
+
+        .baridi-mock-body .v {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .baridi-mock-highlight {
+            grid-column: 1 / -1;
+            border: 1.5px solid #e74c3c;
+            border-radius: 3px;
+            padding: 2px 6px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 2px;
+            background: rgba(231, 76, 60, 0.06);
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        
+
+        .processing-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #fff8e6;
+            border: 1px solid #f0d58c;
+            color: #7a5600;
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 0.8rem;
+            line-height: 1.55;
+        }
+
+        .processing-notice .icon-inline {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: #c98a00;
+        }
+
+        .processing-notice strong {
+            display: block;
+            font-size: 0.84rem;
+            margin-bottom: 2px;
+        }
+
+        html[data-theme="dark"] .processing-notice {
+            background: #2b220d;
+            border-color: #5c4714;
+            color: #f3d27a;
+        }
+
+        html[data-theme="dark"] .processing-notice .icon-inline {
+            color: #f3c64e;
+        }
+
+        .segment-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .segment-option {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 10px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .segment-option.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: var(--text);
+        }
     </style>
 </head>
 
@@ -2806,7 +2986,55 @@
                 sortPriceAsc: 'السعر: تصاعدي',
                 sortPriceDesc: 'السعر: تنازلي',
                 refreshStatus: 'تحديث الحالة',
-                statusUpdated: 'تم التحديث'
+                statusUpdated: 'تم التحديث',
+                paymentMethod: 'طريقة الدفع',
+                payCod: 'الدفع عند الاستلام',
+                payCCP: 'حساب CCP',
+                payBaridiMob: 'بريدي موب',
+                paymentReference: 'مرجع الدفع',
+                transactionId: 'معرف المعاملة',
+                uploadReceipt: 'رفع وصل الدفع',
+                receipt: 'وصل الدفع',
+                receiptRequired: 'يرجى رفع وصل الدفع',
+                referenceRequired: 'يرجى إدخال مرجع الدفع',
+                bankDetails: 'معلومات الحساب',
+                beneficiary: 'المستفيد',
+                paymentInstructions: 'قم بالتحويل ثم أدخل المرجع وارفع وصل الدفع',
+                homeDelivery: 'توصيل إلى المنزل',
+                payBaridiMob: 'بريدي موب (BaridiMob)',
+                payCod: 'الدفع عند الاستلام',
+                paymentMethod: 'طريقة الدفع',
+                bankDetails: 'معلومات الحساب',
+                beneficiary: 'المستفيد',
+                ripLabel: 'RIP',
+                transactionId: 'معرف المعاملة',
+                transactionIdPlaceholder: 'مثال: 012548523487',
+                uploadReceipt: 'إرفاق وصل الدفع',
+                changeReceipt: 'تغيير الوصل',
+                receiptRequired: 'يرجى إرفاق وصل الدفع',
+                referenceRequired: 'يرجى إدخال معرف المعاملة',
+                copyRip: 'نسخ',
+                ripCopied: 'تم نسخ RIP',
+                processingTitle: 'مدة معالجة الطلب',
+                processingNotice: 'سيتم معالجة طلبك من طرف فريق DMB في أجل أقصاه 24 ساعة بعد استلام الدفع.',
+                receiptIllustrationTitle: 'بريد الجزائر',
+                receiptIllustrationSub: 'وصل معاملة «BaridiMob»',
+                receiptMockAmount: 'المبلغ',
+                receiptMockDate: 'تاريخ المعاملة',
+                receiptMockRecipient: 'المستفيد',
+                receiptMockType: 'نوع العملية',
+                receiptMockTypeVal: 'تحويل (TRANSFER)',
+                receiptMockTxId: 'معرف المعاملة',
+                receiptTapToUpload: 'اضغط لإرفاق وصل الدفع',
+                fulfillmentMethod: 'طريقة الاستلام',
+                homeDelivery: 'توصيل إلى المنزل',
+                pickupStore: 'استلام من المحل',
+                branch: 'الفرع',
+                pickupDate: 'تاريخ الاستلام',
+                pickupTime: 'وقت الاستلام',
+                chooseBranch: 'اختر الفرع',
+                chooseTime: 'اختر الوقت',
+                pickupDetails: 'تفاصيل الاستلام'
             },
             fr: {
                 home: 'Accueil', 'Parfums': 'Parfums', 'Lunettes': 'Lunettes', 'Montres': 'Montres',
@@ -2866,7 +3094,55 @@
                 sortPriceAsc: 'Prix : croissant',
                 sortPriceDesc: 'Prix : décroissant',
                 refreshStatus: 'Actualiser le statut',
-                statusUpdated: 'Mis à jour'
+                statusUpdated: 'Mis à jour',
+                paymentMethod: 'Mode de paiement',
+                payCod: 'Paiement à la livraison',
+                payCCP: 'Compte CCP',
+                payBaridiMob: 'BaridiMob',
+                paymentReference: 'Référence du paiement',
+                transactionId: 'Identifiant de transaction',
+                uploadReceipt: 'Téléverser le reçu',
+                receipt: 'Reçu de paiement',
+                receiptRequired: 'Veuillez téléverser le reçu',
+                referenceRequired: 'Veuillez saisir la référence',
+                bankDetails: 'Coordonnées bancaires',
+                beneficiary: 'Bénéficiaire',
+                paymentInstructions: 'Effectuez le virement puis saisissez la référence et téléversez le reçu',
+                homeDelivery: 'Livraison à domicile',
+                payBaridiMob: 'BaridiMob',
+                payCod: 'Paiement à la livraison',
+                paymentMethod: 'Mode de paiement',
+                bankDetails: 'Coordonnées du compte',
+                beneficiary: 'Bénéficiaire',
+                ripLabel: 'RIP',
+                transactionId: 'Identifiant de transaction',
+                transactionIdPlaceholder: 'Ex: 012548523487',
+                uploadReceipt: 'Joindre le reçu',
+                changeReceipt: 'Changer le reçu',
+                receiptRequired: 'Veuillez joindre le reçu de paiement',
+                referenceRequired: 'Veuillez saisir l\'identifiant de transaction',
+                copyRip: 'Copier',
+                ripCopied: 'RIP copié',
+                processingTitle: 'Délai de traitement',
+                processingNotice: 'Votre commande sera traitée par l\'équipe DMB dans un délai maximum de 24 heures après réception du paiement.',
+                receiptIllustrationTitle: 'Algérie Poste',
+                receiptIllustrationSub: 'Reçu de transaction « BaridiMob »',
+                receiptMockAmount: 'Montant',
+                receiptMockDate: 'Date de transaction',
+                receiptMockRecipient: 'Destinataire',
+                receiptMockType: 'Type d\'opération',
+                receiptMockTypeVal: 'TRANSFER',
+                receiptMockTxId: 'Identifiant de transaction',
+                receiptTapToUpload: 'Cliquez pour joindre votre reçu',
+                fulfillmentMethod: 'Mode de réception',
+                homeDelivery: 'Livraison à domicile',
+                pickupStore: 'Retrait en magasin',
+                branch: 'Succursale',
+                pickupDate: 'Date de retrait',
+                pickupTime: 'Heure de retrait',
+                chooseBranch: 'Choisir la succursale',
+                chooseTime: 'Choisir l\'heure',
+                pickupDetails: 'Détails du retrait'
             }
         };
 
@@ -4436,7 +4712,7 @@
         }
 
         function getProductShareUrl(productId) {
-            return `https://dmb-parfum.store/index.html#product-detail?id=${productId}`;
+            return `https://parfumeriedmb.github.io/boutique_online/index.html#product-detail?id=${productId}`;
         }
 
         async function shareProduct(productId, name) {
@@ -4742,109 +5018,113 @@
                 { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
             ));
         }
+
+        function getPaymentLabel(pm) {
+            pm = String(pm || 'cod').toLowerCase();
+            if (pm === 'ccp') return t('payCCP');
+            if (pm === 'baridimob') return t('payBaridiMob');
+            return t('payCod');
+        }
         // ═══════════ CHECKOUT ═══════════
-        async function renderCheckout() {
-            const pageEl = document.getElementById('page-checkout');
+        //const GEOALGERIA_COMMUNES_URL = 'https://cdn.jsdelivr.net/npm/geoalgeria/data/ecommerce/communes.json';
+        //let geoalgeriaCache = null;
 
-            if (STATE.cart.length === 0) {
-                pageEl.innerHTML = `<div class="section-header"><h2><i data-lucide="package"></i> ${t('checkout')}</h2></div>
-            <p class="text-center" style="padding:40px;color:var(--text-light);">${t('cartEmpty')}</p>`;
-                return;
+        // Your BaridiMob / Algérie Poste account details
+        const PAYMENT_ACCOUNT = {
+            rip: '00799999002791553991',
+            ccp: '0027915539 / clé 91',
+            beneficiary: 'Boutique DMB'
+        };
+
+        let checkoutPaymentMethod = 'cod';
+        let checkoutFulfillment = 'delivery'; // delivery | pickup
+        let checkoutReceiptDataUrl = '';
+        let checkoutReceiptName = '';
+
+        function todayLocalISO() {
+            const d = new Date();
+            const off = d.getTimezoneOffset();
+            return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+        }
+        function toLocalISODate(d) {
+  const off = d.getTimezoneOffset();
+  return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+}
+
+function getBranchClosingTime(branch) {
+  let closeH = 19, closeM = 0;
+  const m = String(branch?.workHours || '').match(/(\d{1,2})(?:[:h](\d{2}))?\s*[-–—à]\s*(\d{1,2})(?:[:h](\d{2}))?/i);
+  if (m) { closeH = parseInt(m[3], 10); closeM = parseInt(m[4] || '0', 10); }
+  return { hour: closeH, minute: closeM };
+}
+
+function computePickupBounds(branch) {
+  const now = new Date();
+  const { hour: closeH, minute: closeM } = getBranchClosingTime(branch);
+  const closing = new Date(now);
+  closing.setHours(closeH, closeM, 0, 0);
+
+  const minDate = new Date(now);
+  minDate.setHours(0, 0, 0, 0);
+  // Need at least 1h before closing to allow pickup today
+  if (now.getTime() + 60 * 60 * 1000 > closing.getTime()) {
+    minDate.setDate(minDate.getDate() + 1);
+  }
+  const maxDate = new Date(now);
+  maxDate.setDate(maxDate.getDate() + 30);
+
+  return { min: toLocalISODate(minDate), max: toLocalISODate(maxDate) };
+}
+
+        function parseWorkHoursToSlots(str) {
+            const m = String(str || '').match(/(\d{1,2})(?:[:h](\d{2}))?\s*[-–—à]\s*(\d{1,2})(?:[:h](\d{2}))?/i);
+            let startH = 9, startM = 0, endH = 19, endM = 0;
+            if (m) {
+                startH = parseInt(m[1], 10);
+                startM = parseInt(m[2] || '0', 10);
+                endH = parseInt(m[3], 10);
+                endM = parseInt(m[4] || '0', 10);
             }
+            const slots = [];
+            for (let h = startH; h <= endH; h++) {
+                if (h === endH && endM === 0) break;
+                slots.push(`${String(h).padStart(2, '0')}:00`);
+                if (h < endH || endM >= 30) slots.push(`${String(h).padStart(2, '0')}:30`);
+            }
+            return slots.length ? slots : ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+        }
 
-            // Pre-load GeoAlgeria
-            let geo;
-            try { geo = await loadGeoAlgeriaData(); }
-            catch (e) { geo = { wilayas: [] }; }
-
-            const wilayaOptions = geo.wilayas.map(w => {
-                const name = lang === 'ar' ? w.name_ar : w.name_fr;
-                return `<option value="${w.code}">${w.code} — ${name}</option>`;
-            }).join('');
-
-            pageEl.innerHTML = `
-    <div class="section-header"><h2><i data-lucide="package"></i> ${t('checkout')}</h2></div>
-    <form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)" novalidate>
-      <div class="field-group">
-        <div><label>${t('fullName')} *</label><input type="text" id="custName" required placeholder="${t('fullName')}"></div>
-        <div><label>${t('phone')} *</label>
-          <input type="tel" id="custPhone" required placeholder="0X XX XX XX XX"
-                 oninput="validatePhoneField(this)" maxlength="13">
-          <small id="phoneError" style="color:var(--danger);font-size:0.72rem;display:none;">
-            ${lang === 'ar' ? 'رقم هاتف جزائري غير صالح (يبدأ بـ 05، 06 أو 07)' : 'Numéro algérien invalide (commence par 05, 06 ou 07)'}
-          </small>
-        </div>
-      </div>
-
-      <div><label>${t('deliveryMethod')} *</label>
-        <div class="radio-group" id="deliveryMethodGroup">
-          <label class="radio-option selected" onclick="selectDelivery('cod')">
-            <input type="radio" name="delivery" value="cod" checked>${t('cod')}
-          </label>
-        </div>
-      </div>
-
-      <div id="addressSection" class="address-section">
-        <div class="field-group">
-          <div>
-            <label>${t('wilaya')} *</label>
-            <select id="custWilaya" required>
-              <option value="">-- ${t('wilaya')} --</option>
-              ${wilayaOptions}
-            </select>
-          </div>
-          <div>
-            <label>${t('city')} *</label>
-            <select id="custCity" required disabled>
-              <option value="">-- ${t('city')} --</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-top:10px;">
-          <label>${t('address')} *</label>
-          <input type="text" id="custAddress" placeholder="${t('address')}" required>
-        </div>
-      </div>
-
-      <div id="branchSection" style="display:none;">
-        <label>${t('pickup')} *</label>
-        <select id="pickupBranch">
-          <option value="">-- ${t('pickup')} --</option>
-          ${branches.filter(b => String(b.status).toLowerCase() === 'active')
-                    .map(b => `<option value="${b.id}">${b.name} — ${b.localization || b.address || ''}</option>`)
-                    .join('')}
-        </select>
-      </div>
-
-      <div><label>${t('orderNotes')}</label><textarea id="orderNotes" placeholder="${t('orderNotes')}"></textarea></div>
-      <div style="background:var(--bg-alt);padding:14px;border-radius:var(--radius-sm);text-align:center;font-weight:700;">
-        ${t('total')}: <span style="font-size:1.2rem;">${getCartTotal().toLocaleString()} ${t('da')}</span>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;font-size:0.92rem;">
-        <i data-lucide="check-circle" class="icon-inline"></i> ${t('placeOrder')}
-      </button>
-    </form>`;
-
-            // Populate communes when wilaya changes
-            const wilayaSel = document.getElementById('custWilaya');
-            const citySel = document.getElementById('custCity');
-            wilayaSel.addEventListener('change', () => {
-                const code = parseInt(wilayaSel.value, 10);
-                const w = geo.wilayas.find(x => x.code === code);
-                if (!w) {
-                    citySel.innerHTML = `<option value="">-- ${t('city')} --</option>`;
-                    citySel.disabled = true;
-                    return;
+        async function loadGeoAlgeriaData() {
+            if (geoalgeriaCache) return geoalgeriaCache;
+            const res = await fetch(GEOALGERIA_COMMUNES_URL);
+            if (!res.ok) throw new Error('GeoAlgeria fetch failed');
+            const communes = await res.json();
+            const map = new Map();
+            for (const c of communes) {
+                if (!map.has(c.wilaya_code)) {
+                    map.set(c.wilaya_code, {
+                        code: c.wilaya_code,
+                        name_fr: c.wilaya_name_fr,
+                        name_ar: c.wilaya_name_ar,
+                        communes: []
+                    });
                 }
-                const opts = w.communes.map(c => {
-                    const name = lang === 'ar' ? c.name_ar : c.name_fr;
-                    return `<option value="${c.id}">${name}</option>`;
-                }).join('');
-                citySel.innerHTML = `<option value="">-- ${t('city')} --</option>` + opts;
-                citySel.disabled = false;
-            });
+                map.get(c.wilaya_code).communes.push({
+                    id: c.id,
+                    name_fr: c.commune_name_fr,
+                    name_ar: c.commune_name_ar
+                });
+            }
+            geoalgeriaCache = {
+                wilayas: Array.from(map.values()).sort((a, b) => a.code - b.code),
+                allCommunes: communes
+            };
+            return geoalgeriaCache;
+        }
 
-            lucide.createIcons();
+        function isValidAlgerianPhone(raw) {
+            const cleaned = String(raw || '').replace(/[\s\-\.]/g, '');
+            return /^(0|\+213)(5|6|7)[0-9]{8}$/.test(cleaned);
         }
 
         function validatePhoneField(input) {
@@ -4856,19 +5136,398 @@
             return ok;
         }
 
-        function selectDelivery(method) {
-            document.querySelectorAll('#deliveryMethodGroup .radio-option').forEach(el => el.classList.remove('selected'));
-            const opt = document.querySelector(`.radio-option:has(input[value="${method}"])`);
-            if (opt) opt.classList.add('selected');
-            document.querySelector(`input[name="delivery"][value="${method}"]`).checked = true;
-            const addr = document.getElementById('addressSection'), br = document.getElementById('branchSection');
-            if (method === 'pickup') {
-                addr.classList.add('disabled'); br.style.display = 'block';
-                ['custAddress', 'custWilaya', 'custCity'].forEach(id => document.getElementById(id)?.removeAttribute('required'));
+        function copyRipToClipboard() {
+            const text = PAYMENT_ACCOUNT.rip;
+            const done = () => showToast(t('ripCopied'));
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
             } else {
-                addr.classList.remove('disabled'); br.style.display = 'none';
-                ['custAddress', 'custWilaya', 'custCity'].forEach(id => document.getElementById(id)?.setAttribute('required', ''));
+                fallbackCopy(text, done);
             }
+        }
+        function fallbackCopy(text, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); cb(); } catch (_) { }
+            document.body.removeChild(ta);
+        }
+
+        function selectPayment(method) {
+            checkoutPaymentMethod = method;
+            document.querySelectorAll('#paymentMethodGroup .radio-option').forEach(el => {
+                el.classList.toggle('selected', el.querySelector('input')?.value === method);
+            });
+            const radio = document.querySelector(`input[name="payment"][value="${method}"]`);
+            if (radio) radio.checked = true;
+
+            const baridiSection = document.getElementById('baridiSection');
+            if (baridiSection) baridiSection.style.display = method === 'baridimob' ? 'block' : 'none';
+
+            const fulfillmentSection = document.getElementById('fulfillmentSection');
+            if (method === 'cod') {
+                checkoutFulfillment = 'delivery';
+                if (fulfillmentSection) fulfillmentSection.style.display = 'none';
+                applyFulfillmentUI('delivery', true);
+            } else {
+                if (fulfillmentSection) fulfillmentSection.style.display = 'block';
+                applyFulfillmentUI(checkoutFulfillment, true);
+            }
+            updateOrderSummaryPreview();
+        }
+
+        function selectFulfillment(mode) {
+            checkoutFulfillment = mode;
+            document.querySelectorAll('#fulfillmentGroup .segment-option').forEach(el => {
+                el.classList.toggle('selected', el.dataset.mode === mode);
+            });
+            applyFulfillmentUI(mode, false);
+        }
+
+        function applyFulfillmentUI(mode, silent) {
+            const deliverySec = document.getElementById('addressSection');
+            const pickupSec = document.getElementById('pickupSection');
+            const isPickup = mode === 'pickup';
+
+            if (deliverySec) {
+                deliverySec.style.display = isPickup ? 'none' : 'block';
+                ['custWilaya', 'custCity', 'custAddress'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        if (isPickup) el.removeAttribute('required');
+                        else el.setAttribute('required', '');
+                    }
+                });
+            }
+            if (pickupSec) {
+                pickupSec.style.display = isPickup ? 'block' : 'none';
+                ['pickupBranch', 'pickupDate', 'pickupTime'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        if (isPickup) el.setAttribute('required', '');
+                        else el.removeAttribute('required');
+                    }
+                });
+            }
+            if (isPickup && !silent) populatePickupTimes();
+        }
+
+        function onPickupBranchChange() {
+  const sel = document.getElementById('pickupBranch');
+  const info = document.getElementById('pickupBranchInfo');
+  if (!sel) return;
+  const b = branches.find(x => String(x.id) === String(sel.value));
+  if (info) {
+    info.innerHTML = b
+      ? `<strong>${esc(b.name || '')}</strong>${b.address ? ' — ' + esc(b.address) : ''}${b.workHours ? `<br><span style="color:var(--text-light);">${esc(b.workHours)}</span>` : ''}`
+      : '';
+  }
+  applyPickupDateBounds(b);
+  populatePickupTimes();
+}
+
+function applyPickupDateBounds(branch) {
+  const dInp = document.getElementById('pickupDate');
+  if (!dInp) return;
+  const { min, max } = computePickupBounds(branch);
+  dInp.min = min;
+  dInp.max = max;
+  if (dInp.value && (dInp.value < min || dInp.value > max)) dInp.value = '';
+}
+
+function populatePickupTimes() {
+  const branchSel = document.getElementById('pickupBranch');
+  const dateInp = document.getElementById('pickupDate');
+  const timeSel = document.getElementById('pickupTime');
+  if (!timeSel) return;
+  const b = branchSel ? branches.find(x => String(x.id) === String(branchSel.value)) : null;
+  const slots = parseWorkHoursToSlots(b?.workHours || '09:00 - 19:00');
+  const pickedDate = dateInp ? dateInp.value : '';
+  const todayStr = toLocalISODate(new Date());
+  const isToday = pickedDate === todayStr;
+  const cutoff = new Date(Date.now() + 60 * 60 * 1000);
+
+  const visible = slots.filter(s => {
+    if (!isToday) return true;
+    const [h, m] = s.split(':').map(Number);
+    const slotTime = new Date();
+    slotTime.setHours(h, m, 0, 0);
+    return slotTime.getTime() >= cutoff.getTime();
+  });
+
+  timeSel.innerHTML = `<option value="">-- ${t('chooseTime')} --</option>` +
+    (visible.length
+      ? visible.map(s => `<option value="${s}">${s}</option>`).join('')
+      : `<option value="" disabled>${lang === 'ar' ? 'لا توجد مواعيد متاحة' : 'Aucun créneau disponible'}</option>`);
+  // If the previous selection is no longer valid, clear it
+  if (timeSel.value && !visible.includes(timeSel.value)) timeSel.value = '';
+}
+
+        function renderBaridiReceiptBox() {
+  const box = document.getElementById('receiptBox');
+  const preview = document.getElementById('receiptPreview');
+  if (!box) return;
+
+  if (!checkoutReceiptDataUrl) {
+    box.innerHTML = `
+      <div class="baridi-mock-wrap" onclick="document.getElementById('receiptInput').click()">
+        <div class="baridi-mock-head">
+          ${t('receiptIllustrationTitle')}<br>
+          <span style="font-weight:500;">${t('receiptIllustrationSub')}</span>
+        </div>
+        <div class="baridi-mock-body">
+          <span class="k">${t('receiptMockAmount')}</span>
+          <span class="v">— — —</span>
+          <span class="k">${t('receiptMockDate')}</span>
+          <span class="v">— — —</span>
+          <span class="k">${t('receiptMockRecipient')}</span>
+          <span class="v">${PAYMENT_ACCOUNT.rip}</span>
+          <span class="k">${t('receiptMockType')}</span>
+          <span class="v">${t('receiptMockTypeVal')}</span>
+          <div class="baridi-mock-highlight">
+            <span>${t('receiptMockTxId')}:</span>
+            <span>009906988647</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm"
+              style="width:100%;margin-top:8px;justify-content:center;"
+              onclick="document.getElementById('receiptInput').click()">
+        <i data-lucide="upload" class="icon-inline"></i> ${t('receiptTapToUpload')}
+      </button>`;
+    if (preview) preview.innerHTML = '';
+    lucide.createIcons();
+            } else {
+                box.innerHTML = '';
+                if (preview) {
+                    preview.innerHTML = `
+        <div style="position:relative;display:inline-block;">
+          <img src="${checkoutReceiptDataUrl}" alt="receipt"
+               style="max-width:200px;max-height:220px;border-radius:8px;border:1px solid var(--border);display:block;object-fit:cover;">
+          <button type="button" onclick="clearReceipt()"
+                  style="position:absolute;top:5px;inset-inline-end:5px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(0,0,0,0.7);color:#fff;cursor:pointer;font-weight:700;">×</button>
+        </div>
+        <div style="margin-top:6px;">
+          <button type="button" class="btn btn-outline btn-xs" onclick="document.getElementById('receiptInput').click()">
+            <i data-lucide="refresh-cw" class="icon-inline"></i> ${t('changeReceipt')}
+          </button>
+        </div>`;
+                    lucide.createIcons();
+                }
+            }
+        }
+
+        function clearReceipt() {
+            checkoutReceiptDataUrl = '';
+            checkoutReceiptName = '';
+            const inp = document.getElementById('receiptInput');
+            if (inp) inp.value = '';
+            renderBaridiReceiptBox();
+        }
+
+        function handleReceiptFile(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast(lang === 'ar' ? 'يرجى اختيار صورة' : 'Veuillez choisir une image');
+                input.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const max = 1200;
+                    let w = img.width, h = img.height;
+                    if (w > max || h > max) {
+                        const r = Math.min(max / w, max / h);
+                        w = Math.round(w * r);
+                        h = Math.round(h * r);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w; canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#fff';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    checkoutReceiptDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    checkoutReceiptName = file.name || 'receipt.jpg';
+                    renderBaridiReceiptBox();
+                };
+                img.onerror = () => {
+                    showToast(lang === 'ar' ? 'تعذر قراءة الصورة' : 'Impossible de lire l\'image');
+                    input.value = '';
+                };
+                img.src = reader.result;
+            };
+            reader.onerror = () => {
+                showToast(lang === 'ar' ? 'تعذر قراءة الملف' : 'Impossible de lire le fichier');
+                input.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateOrderSummaryPreview() {
+            const totalEl = document.getElementById('checkoutTotalValue');
+            if (totalEl) totalEl.textContent = `${getCartTotal().toLocaleString()} ${t('da')}`;
+        }
+
+        async function renderCheckout() {
+            const pageEl = document.getElementById('page-checkout');
+            if (STATE.cart.length === 0) {
+                pageEl.innerHTML = `<div class="section-header"><h2><i data-lucide="package"></i> ${t('checkout')}</h2></div><p class="text-center" style="padding:40px;color:var(--text-light);">${t('cartEmpty')}</p>`;
+                return;
+            }
+
+            let geo;
+            try { geo = await loadGeoAlgeriaData(); } catch (e) { geo = { wilayas: [] }; }
+            const wilayaOptions = geo.wilayas.map(w => {
+                const name = lang === 'ar' ? w.name_ar : w.name_fr;
+                return `<option value="${w.code}">${w.code} — ${name}</option>`;
+            }).join('');
+
+            const activeBranches = (branches || []).filter(b => String(b.status || 'active').toLowerCase() === 'active');
+            const branchOptions = activeBranches.map(b => `<option value="${b.id}">${esc(b.name || '')}${b.address ? ' — ' + esc(b.address) : ''}</option>`).join('');
+
+            const isBaridi = checkoutPaymentMethod === 'baridimob';
+            const isPickup = checkoutFulfillment === 'pickup';
+
+            pageEl.innerHTML = `
+  <div class="section-header"><h2><i data-lucide="package"></i> ${t('checkout')}</h2></div>
+  <form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)" novalidate>
+
+    <div class="field-group">
+      <div><label>${t('fullName')} *</label><input type="text" id="custName" required placeholder="${t('fullName')}"></div>
+      <div><label>${t('phone')} *</label>
+        <input type="tel" id="custPhone" required placeholder="0X XX XX XX XX" oninput="validatePhoneField(this)" maxlength="13">
+        <small id="phoneError" style="color:var(--danger);font-size:0.72rem;display:none;">${t('phoneInvalid')}</small>
+      </div>
+    </div>
+
+    <div>
+      <label>${t('paymentMethod')} *</label>
+      <div class="radio-group" id="paymentMethodGroup">
+        <label class="radio-option ${checkoutPaymentMethod === 'cod' ? 'selected' : ''}" onclick="selectPayment('cod')">
+          <input type="radio" name="payment" value="cod" ${checkoutPaymentMethod === 'cod' ? 'checked' : ''}>${t('payCod')}
+        </label>
+        <label class="radio-option ${checkoutPaymentMethod === 'baridimob' ? 'selected' : ''}" onclick="selectPayment('baridimob')">
+          <input type="radio" name="payment" value="baridimob" ${checkoutPaymentMethod === 'baridimob' ? 'checked' : ''}>${t('payBaridiMob')}
+        </label>
+      </div>
+    </div>
+
+    <div id="baridiSection" style="display:${isBaridi ? 'block' : 'none'};">
+      <div class="baridi-account-box">
+  <div class="baridi-account-row">
+    <span class="label">${t('ripLabel')}</span>
+    <span class="val">
+      ${PAYMENT_ACCOUNT.rip}
+      <button type="button" class="copy-rip-btn" onclick="copyRipToClipboard()" title="${t('copyRip')}" aria-label="${t('copyRip')}">
+        <i data-lucide="copy"></i>
+      </button>
+    </span>
+  </div>
+  <div class="baridi-account-row">
+    <span class="label">CCP</span>
+    <span class="val">${PAYMENT_ACCOUNT.ccp}</span>
+  </div>
+  <div class="baridi-account-row">
+    <span class="label">${t('beneficiary')}</span>
+    <span class="val">${PAYMENT_ACCOUNT.beneficiary}</span>
+  </div>
+</div>
+
+      <div style="margin-top:12px;">
+        <label>${t('transactionId')} *</label>
+        <input type="text" id="paymentReference" placeholder="${t('transactionIdPlaceholder')}">
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>${t('uploadReceipt')} *</label>
+        <input type="file" id="receiptInput" accept="image/*" capture="environment" style="display:none;" onchange="handleReceiptFile(this)">
+        <div id="receiptBox"></div>
+        <div id="receiptPreview" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="processing-notice" style="margin-top:12px;">
+        <i data-lucide="clock" class="icon-inline"></i>
+        <div>
+          <strong>${t('processingTitle')}</strong>
+          ${t('processingNotice')}
+        </div>
+      </div>
+
+      <div id="fulfillmentSection" style="margin-top:14px;display:${isBaridi ? 'block' : 'none'};">
+        <label>${t('fulfillmentMethod')} *</label>
+        <div class="segment-group" id="fulfillmentGroup">
+          <div class="segment-option ${checkoutFulfillment === 'delivery' ? 'selected' : ''}" data-mode="delivery" onclick="selectFulfillment('delivery')">
+            ${t('homeDelivery')}
+          </div>
+          <div class="segment-option ${checkoutFulfillment === 'pickup' ? 'selected' : ''}" data-mode="pickup" onclick="selectFulfillment('pickup')">
+            ${t('pickupStore')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pickupSection" style="display:${(isBaridi && isPickup) ? 'block' : 'none'};">
+      <div>
+        <label>${t('branch')} *</label>
+        <select id="pickupBranch" onchange="onPickupBranchChange()">
+          <option value="">-- ${t('chooseBranch')} --</option>
+          ${branchOptions}
+        </select>
+        <div id="pickupBranchInfo" style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;"></div>
+      </div>
+      <div class="field-group" style="margin-top:10px;">
+        <div>
+          <label>${t('pickupDate')} *</label>
+          <input type="date" id="pickupDate" min="${todayLocalISO()}" onchange="populatePickupTimes()">
+        </div>
+        <div>
+          <label>${t('pickupTime')} *</label>
+          <select id="pickupTime"><option value="">-- ${t('chooseTime')} --</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div id="addressSection" class="address-section" style="display:${isPickup ? 'none' : 'block'};">
+      <div class="field-group">
+        <div><label>${t('wilaya')} *</label><select id="custWilaya" required><option value="">-- ${t('wilaya')} --</option>${wilayaOptions}</select></div>
+        <div><label>${t('city')} *</label><select id="custCity" required disabled><option value="">-- ${t('city')} --</option></select></div>
+      </div>
+      <div style="margin-top:10px;"><label>${t('address')} *</label><input type="text" id="custAddress" placeholder="${t('address')}" required></div>
+    </div>
+
+    <div><label>${t('orderNotes')}</label><textarea id="orderNotes" placeholder="${t('orderNotes')}"></textarea></div>
+
+    <div style="background:var(--bg-alt);padding:14px;border-radius:var(--radius-sm);text-align:center;font-weight:700;">
+      ${t('total')}: <span id="checkoutTotalValue" style="font-size:1.2rem;">${getCartTotal().toLocaleString()} ${t('da')}</span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;font-size:0.92rem;">
+      <i data-lucide="check-circle" class="icon-inline"></i> ${t('placeOrder')}
+    </button>
+  </form>`;
+
+            const ws = document.getElementById('custWilaya');
+            const cs = document.getElementById('custCity');
+            ws.addEventListener('change', () => {
+                const code = parseInt(ws.value, 10);
+                const w = geo.wilayas.find(x => x.code === code);
+                if (!w) { cs.innerHTML = `<option value="">-- ${t('city')} --</option>`; cs.disabled = true; return; }
+                const opts = w.communes.map(c => `<option value="${c.id}">${lang === 'ar' ? c.name_ar : c.name_fr}</option>`).join('');
+                cs.innerHTML = `<option value="">-- ${t('city')} --</option>` + opts;
+                cs.disabled = false;
+            });
+
+            renderBaridiReceiptBox();
+            populatePickupTimes();
+            applyFulfillmentUI(checkoutPaymentMethod === 'cod' ? 'delivery' : checkoutFulfillment, true);
+            lucide.createIcons();
         }
 
         async function submitOrderToSheet(order) {
@@ -4882,9 +5541,16 @@
                     wilaya: order.wilaya || '',
                     city: order.city || '',
                     deliveryAddress: order.deliveryAddress || '',
-                    deliveryMethod: order.deliveryMethod || 'cod',
-                    paymentMethod: order.paymentMethod || 'cod',
+                    deliveryMethod: order.deliveryMethod || 'delivery',
+                    fulfillmentMethod: order.fulfillmentMethod || order.deliveryMethod || 'delivery',
                     branchId: order.branchId || '',
+                    branchName: order.branchName || '',
+                    pickupDate: order.pickupDate || '',
+                    pickupTime: order.pickupTime || '',
+                    paymentMethod: order.paymentMethod || 'cod',
+                    paymentReference: order.paymentReference || '',
+                    receiptDataUrl: order.receiptDataUrl || '',
+                    receiptName: order.receiptName || '',
                     products: JSON.stringify(order.products || []),
                     subtotal: order.subtotal || 0,
                     total: order.total || 0,
@@ -4896,137 +5562,121 @@
                 formData.append('action', 'addOrder');
                 formData.append('order', JSON.stringify(payload));
 
-                await fetch(ORDER_WEBAPP_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    body: formData
-                });
-
-                console.log('[order] submitted →', payload.id);
+                await fetch(ORDER_WEBAPP_URL, { method: 'POST', mode: 'no-cors', body: formData });
+                console.log('[order] sent → id', payload.id);
             } catch (error) {
-                console.error('[order] submission failed:', error);
-                // Fallback — keep the order in local state so it's not lost
-                // (already saved by submitOrder() into STATE.orders)
+                console.error('[order] submit failed:', error);
+                showToast(lang === 'ar'
+                    ? 'تعذر إرسال الطلب — يرجى الاتصال بالمحل'
+                    : 'Commande non envoyée — contactez la boutique');
             }
         }
 
         function submitOrder(event) {
             event.preventDefault();
-
             const name = document.getElementById('custName').value.trim();
-            const phoneRaw = document.getElementById('custPhone').value.trim();
-            const delivery = document.querySelector('input[name="delivery"]:checked')?.value || 'cod';
+            const phone = document.getElementById('custPhone').value.trim();
+            const payment = document.querySelector('input[name="payment"]:checked')?.value || 'cod';
+            const fulfillment = payment === 'baridimob' ? checkoutFulfillment : 'delivery';
 
-            const wilayaSel = document.getElementById('custWilaya');
-            const citySel = document.getElementById('custCity');
-            const addressInput = document.getElementById('custAddress');
+            if (!name || name.length < 2) { showToast(t('enterValidName')); return; }
+            if (!isValidAlgerianPhone(phone)) { showToast(t('phoneInvalid')); validatePhoneField(document.getElementById('custPhone')); return; }
 
-            const wilayaCode = wilayaSel ? wilayaSel.value : '';
-            const cityId = citySel ? citySel.value : '';
-            const address = addressInput ? addressInput.value.trim() : '';
-
-            // Name
-            if (!name || name.length < 2) {
-                showToast(lang === 'ar' ? 'يرجى إدخال اسم صحيح' : 'Veuillez saisir un nom valide');
-                return;
+            let paymentReference = '';
+            if (payment === 'baridimob') {
+                const refInput = document.getElementById('paymentReference');
+                paymentReference = refInput ? refInput.value.trim() : '';
+                if (!paymentReference) { showToast(t('referenceRequired')); return; }
+                if (!checkoutReceiptDataUrl) { showToast(t('receiptRequired')); return; }
             }
 
-            // Phone
-            if (!isValidAlgerianPhone(phoneRaw)) {
-                showToast(lang === 'ar' ? 'رقم هاتف جزائري غير صالح' : 'Numéro de téléphone algérien invalide');
-                validatePhoneField(document.getElementById('custPhone'));
-                return;
+            let wName = '', cName = '', addr = '';
+            let branchId = '', branchName = '', pickupDate = '', pickupTime = '';
+
+            if (fulfillment === 'pickup') {
+                const bSel = document.getElementById('pickupBranch');
+                const dInp = document.getElementById('pickupDate');
+                const tSel = document.getElementById('pickupTime');
+                branchId = bSel ? bSel.value : '';
+                pickupDate = dInp ? dInp.value : '';
+                pickupTime = tSel ? tSel.value : '';
+                if (!branchId) { showToast(t('selectBranch')); return; }
+                if (!pickupDate) { showToast(t('pickupDate')); return; }
+                if (!pickupTime) { showToast(t('pickupTime')); return; }
+                // Re-validate: date within bounds and (if today) time is still ahead
+const b = branches.find(x => String(x.id) === String(branchId));
+const { min, max } = computePickupBounds(b);
+if (pickupDate < min || pickupDate > max) {
+  showToast(lang === 'ar' ? 'تاريخ الاستلام غير متاح' : 'Date de retrait indisponible');
+  return;
+}
+if (pickupDate === toLocalISODate(new Date())) {
+  const [h, m] = pickupTime.split(':').map(Number);
+  const slot = new Date(); slot.setHours(h, m, 0, 0);
+  if (slot.getTime() < Date.now() + 60 * 60 * 1000) {
+    showToast(lang === 'ar' ? 'الوقت المختار غير متاح' : 'Créneau indisponible');
+    return;
+  }
+}
+                //const b = branches.find(x => String(x.id) === String(branchId));
+                branchName = b ? b.name : '';
+            } else {
+                const ws = document.getElementById('custWilaya');
+                const cs = document.getElementById('custCity');
+                const ai = document.getElementById('custAddress');
+                const wCode = ws ? ws.value : '';
+                const cityId = cs ? cs.value : '';
+                addr = ai ? ai.value.trim() : '';
+                if (!wCode) { showToast(t('selectWilaya')); return; }
+                if (!cityId) { showToast(t('selectCity')); return; }
+                if (!addr) { showToast(t('enterAddress')); return; }
+                const geoW = geoalgeriaCache ? geoalgeriaCache.wilayas.find(w => String(w.code) === String(wCode)) : null;
+                const geoC = geoW ? geoW.communes.find(c => String(c.id) === String(cityId)) : null;
+                wName = geoW ? (lang === 'ar' ? geoW.name_ar : geoW.name_fr) : '';
+                cName = geoC ? (lang === 'ar' ? geoC.name_ar : geoC.name_fr) : '';
             }
 
-            // Address (COD only)
-            if (delivery === 'cod') {
-                if (!wilayaCode) {
-                    showToast(lang === 'ar' ? 'يرجى اختيار الولاية' : 'Veuillez choisir la wilaya');
-                    return;
-                }
-                if (!cityId) {
-                    showToast(lang === 'ar' ? 'يرجى اختيار البلدية' : 'Veuillez choisir la commune');
-                    return;
-                }
-                if (!address) {
-                    showToast(lang === 'ar' ? 'يرجى إدخال العنوان' : 'Veuillez saisir l\'adresse');
-                    return;
-                }
-            }
-
-            // Branch (pickup only)
-            const branchSel = document.getElementById('pickupBranch');
-            const branchId = delivery === 'pickup' && branchSel ? parseInt(branchSel.value, 10) : null;
-            if (delivery === 'pickup' && !branchId) {
-                showToast(lang === 'ar' ? 'يرجى اختيار الفرع' : 'Veuillez choisir une boutique');
-                return;
-            }
-
-            // Resolve wilaya/commune names for the order payload
-            const geoWilaya = geoalgeriaCache
-                ? geoalgeriaCache.wilayas.find(w => String(w.code) === String(wilayaCode))
-                : null;
-            const geoCommune = geoWilaya
-                ? geoWilaya.communes.find(c => String(c.id) === String(cityId))
-                : null;
-
-            const wilayaName = geoWilaya
-                ? (lang === 'ar' ? geoWilaya.name_ar : geoWilaya.name_fr)
-                : '';
-            const cityName = geoCommune
-                ? (lang === 'ar' ? geoCommune.name_ar : geoCommune.name_fr)
-                : '';
-
-            // Build order products (same as before)
             const orderProducts = STATE.cart.map(item => {
                 if (item.customProduct) {
                     const cp = item.customProduct;
-                    const fullName = cp.bottlesNames ? `${cp.name} — ${cp.bottlesNames}` : cp.name;
+                    const fn = cp.bottlesNames ? `${cp.name} — ${cp.bottlesNames}` : cp.name;
                     return {
-                        productId: cp.originalProductId,
-                        name: fullName,
-                        qty: item.qty,
-                        price: cp.price,
-                        volume: cp.volume || '',
-                        type: cp.type || '',
-                        bottles: cp.bottlesNames || '',
-                        bottlesQty: cp.bottlesQty || '',
-                        bottlesIds: cp.bottlesIds || []
+                        productId: cp.originalProductId, name: fn, qty: item.qty, price: cp.price,
+                        volume: cp.volume || '', type: cp.type || '',
+                        bottles: cp.bottlesNames || '', bottlesQty: cp.bottlesQty || '', bottlesIds: cp.bottlesIds || []
                     };
                 }
                 const p = products.find(pr => pr.id == item.productId);
-                return {
-                    productId: item.productId,
-                    name: p?.name,
-                    qty: item.qty,
-                    price: p?.discountPrice || p?.price
-                };
+                return { productId: item.productId, name: p?.name, qty: item.qty, price: p?.discountPrice || p?.price };
             });
 
             const order = {
                 id: Date.now(),
                 fullName: name,
-                phone: phoneRaw,
-                wilaya: wilayaName,
-                city: cityName,
-                deliveryAddress: delivery === 'cod' ? address : '',
+                phone,
+                wilaya: wName,
+                city: cName,
+                deliveryAddress: addr,
+                deliveryMethod: fulfillment,
+                fulfillmentMethod: fulfillment,
+                branchId,
+                branchName,
+                pickupDate,
+                pickupTime,
                 products: orderProducts,
                 subtotal: getCartSubtotal(),
                 total: getCartTotal(),
-                paymentMethod: 'cod',
-                deliveryMethod: delivery,
-                branchId: branchId,
+                paymentMethod: payment,
+                paymentReference,
+                receiptDataUrl: checkoutReceiptDataUrl,
+                receiptName: checkoutReceiptName,
                 status: 'pending',
                 notes: document.getElementById('orderNotes')?.value || '',
                 createdAt: new Date().toISOString()
             };
 
             STATE.orders.push(order);
-            STATE.customers.push({
-                id: Date.now(), fullName: name, phone: phoneRaw, email: '',
-                createdAt: new Date().toISOString()
-            });
-
+            STATE.customers.push({ id: Date.now(), fullName: name, phone, email: '', createdAt: new Date().toISOString() });
             STATE.cart.forEach(c => {
                 if (!c.customProduct) {
                     const p = products.find(pr => pr.id == c.productId);
@@ -5035,8 +5685,12 @@
             });
             STATE.cart = [];
             saveState();
-
             submitOrderToSheet(order);
+
+            checkoutPaymentMethod = 'cod';
+            checkoutFulfillment = 'delivery';
+            checkoutReceiptDataUrl = '';
+            checkoutReceiptName = '';
             updateCartBadge();
             renderCartDrawer();
             localStorage.setItem('dmb_last_order_id', order.id);
@@ -5046,29 +5700,30 @@
 
         function renderConfirmation() {
             const pageEl = document.getElementById('page-confirmation');
-            const orderId = localStorage.getItem('dmb_last_order_id') || 'N/A';
-            const order = STATE.orders.find(o => o.id == orderId);
+            const oid = localStorage.getItem('dmb_last_order_id') || 'N/A';
+            const order = STATE.orders.find(o => o.id == oid);
             const branch = order?.branchId ? branches.find(b => b.id == order.branchId) : null;
+            const payLabel = order?.paymentMethod === 'baridimob' ? t('payBaridiMob') : t('payCod');
+
             pageEl.innerHTML = `
-            <div style="text-align:center;padding:44px 18px;">
-              <i data-lucide="check-circle" style="width:56px;height:56px;color:var(--success);margin-bottom:16px;"></i>
-              <h2>${t('orderConfirmed')}</h2>
-              <p>${t('order')} #${orderId}</p>
-              ${order ? `<div style="background:var(--bg-alt);border-radius:var(--radius);padding:16px;max-width:400px;margin:14px auto;text-align:start;font-size:0.85rem;">
-                <p><strong>${t('status')}:</strong> <span class="status-badge status-pending">${t('pending')}</span></p>
-                <p><strong>${t('deliveryMethod')}:</strong> ${order.deliveryMethod === 'pickup' ? t('pickup') + ' — ' + (branch?.name || 'Branch ' + order.branchId) : t('cod')}</p>
-                ${order.deliveryAddress ? `<p><strong>${t('address')}:</strong> ${order.deliveryAddress}${order.city ? ', ' + order.city : ''}${order.wilaya ? ', ' + order.wilaya : ''}</p>` : ''}
-                <p><strong>${t('total')}:</strong> ${Number(order.total).toLocaleString()} ${t('da')}</p>
-              </div>` : ''}
-              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
-                <button class="btn btn-primary" onclick="navigate('orders')">
-                  <i data-lucide="clipboard-list" class="icon-inline"></i> ${t('orders')}
-                </button>
-                <button class="btn btn-outline" onclick="navigate('home')">
-                  <i data-lucide="home" class="icon-inline"></i> ${t('continueShopping')}
-                </button>
-              </div>
-            </div>`;
+  <div style="text-align:center;padding:44px 18px;">
+    <i data-lucide="check-circle" style="width:56px;height:56px;color:var(--success);margin-bottom:16px;"></i>
+    <h2>${t('orderConfirmed')}</h2><p>${t('order')} #${oid}</p>
+    ${order ? `<div style="background:var(--bg-alt);border-radius:var(--radius);padding:16px;max-width:400px;margin:14px auto;text-align:start;font-size:0.85rem;line-height:1.7;">
+      <p><strong>${t('status')}:</strong> <span class="status-badge status-pending">${t('pending')}</span></p>
+      <p><strong>${t('paymentMethod')}:</strong> ${payLabel}</p>
+      ${order.paymentReference ? `<p><strong>${t('transactionId')}:</strong> ${esc(order.paymentReference)}</p>` : ''}
+      <p><strong>${t('deliveryMethod')}:</strong> ${order.fulfillmentMethod === 'pickup' ? t('pickupStore') + (branch ? ' — ' + esc(branch.name) : '') : t('homeDelivery')}</p>
+      ${order.fulfillmentMethod === 'pickup' && order.pickupDate ? `<p><strong>${t('pickupDetails')}:</strong> ${esc(order.pickupDate)} ${esc(order.pickupTime || '')}</p>` : ''}
+      ${order.deliveryAddress ? `<p><strong>${t('address')}:</strong> ${esc(order.deliveryAddress)}${order.city ? ', ' + esc(order.city) : ''}${order.wilaya ? ', ' + esc(order.wilaya) : ''}</p>` : ''}
+      <p><strong>${t('total')}:</strong> ${Number(order.total).toLocaleString()} ${t('da')}</p>
+      ${order.paymentMethod === 'baridimob' ? `<p style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;">${t('processingNotice')}</p>` : ''}
+    </div>` : ''}
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-primary" onclick="navigate('orders')"><i data-lucide="clipboard-list" class="icon-inline"></i> ${t('orders')}</button>
+      <button class="btn btn-outline" onclick="navigate('home')"><i data-lucide="home" class="icon-inline"></i> ${t('continueShopping')}</button>
+    </div>
+  </div>`;
             lucide.createIcons();
         }
 
@@ -5122,7 +5777,10 @@
                     <div class="order-details-inner">
                         <div class="order-detail-row"><strong>${t('fullName')}</strong><span>${o.fullName || ''}</span></div>
                         <div class="order-detail-row"><strong>${t('phone')}</strong><span>${o.phone || ''}</span></div>
-                        <div class="order-detail-row"><strong>${t('deliveryMethod')}</strong><span>${o.deliveryMethod === 'pickup' ? t('pickup') : t('cod')}</span></div>
+                        <div class="order-detail-row"><strong>${t('deliveryMethod')}</strong><span>${o.fulfillmentMethod === 'pickup' ? t('pickupStore') + (o.branchName ? ' — ' + esc(o.branchName) : '') : t('homeDelivery')}</span></div>
+${o.fulfillmentMethod === 'pickup' && o.pickupDate ? `<div class="order-detail-row"><strong>${t('pickupDate')}</strong><span>${esc(o.pickupDate)} ${esc(o.pickupTime || '')}</span></div>` : ''}
+${o.paymentMethod ? `<div class="order-detail-row"><strong>${t('paymentMethod')}</strong><span>${o.paymentMethod === 'baridimob' ? t('payBaridiMob') : t('payCod')}</span></div>` : ''}
+${o.paymentReference ? `<div class="order-detail-row"><strong>${t('transactionId')}</strong><span>${esc(o.paymentReference)}</span></div>` : ''}
                         ${o.deliveryMethod === 'cod' && addrLine ? `<div class="order-detail-row"><strong>${t('address')}</strong><span>${addrLine}</span></div>` : ''}
                         ${o.notes ? `<div class="order-detail-row"><strong>${t('orderNotes')}</strong><span>${o.notes}</span></div>` : ''}
                         <div class="order-detail-products">
